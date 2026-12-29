@@ -1,9 +1,9 @@
 import { relations } from "drizzle-orm";
 import { auditLogs } from "./audit-log.schema.js";
 import { environments } from "./environment.schema.js";
-import { machineIdentityPermissions } from "./machine-identity-permission.schema.js";
 import { machineIdentities } from "./machine-identity.schema.js";
 import { projects } from "./project.schema.js";
+import { publicKeys } from "./public-key.schema.js";
 import { secrets } from "./secret.schema.js";
 import { users } from "./user.schema.js";
 
@@ -26,13 +26,21 @@ export const environmentsRelations = relations(
       references: [projects.id],
     }),
     secrets: many(secrets),
-    permissions: many(machineIdentityPermissions),
+    publicKeys: many(publicKeys),
+    machineIdentities: many(machineIdentities),
   }),
 );
 
 export const secretsRelations = relations(secrets, ({ one }) => ({
   environment: one(environments, {
     fields: [secrets.environmentId],
+    references: [environments.id],
+  }),
+}));
+
+export const publicKeysRelations = relations(publicKeys, ({ one }) => ({
+  environment: one(environments, {
+    fields: [publicKeys.environmentId],
     references: [environments.id],
   }),
 }));
@@ -44,22 +52,11 @@ export const machineIdentitiesRelations = relations(
       fields: [machineIdentities.projectId],
       references: [projects.id],
     }),
-    permissions: many(machineIdentityPermissions),
-    auditLogs: many(auditLogs),
-  }),
-);
-
-export const machineIdentityPermissionsRelations = relations(
-  machineIdentityPermissions,
-  ({ one }) => ({
-    identity: one(machineIdentities, {
-      fields: [machineIdentityPermissions.identityId],
-      references: [machineIdentities.id],
-    }),
     environment: one(environments, {
-      fields: [machineIdentityPermissions.environmentId],
+      fields: [machineIdentities.environmentId],
       references: [environments.id],
     }),
+    auditLogs: many(auditLogs),
   }),
 );
 

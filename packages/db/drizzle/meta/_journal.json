@@ -8,6 +8,27 @@
       "when": 1798460663525,
       "tag": "0000_sticky_mathemanic",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798528908890,
+      "tag": "0001_exotic_the_liberteens",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798529905350,
+      "tag": "0002_wide_dracula",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798533013440,
+      "tag": "0003_curious_nebula",
+      "breakpoints": true
     }
   ]
 }

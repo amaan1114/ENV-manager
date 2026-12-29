@@ -7,7 +7,15 @@
     },
     "dev": {
       "dependsOn": ["^build"],
-      "passThroughEnv": ["PORT", "DATABASE_URL"]
+      "passThroughEnv": [
+        "PORT",
+        "DATABASE_URL",
+        "APP_URL",
+        "KAEL_ISSUER",
+        "KAEL_CLIENT_ID",
+        "KAEL_CLIENT_SECRET",
+        "KAEL_REDIRECT_URI"
+      ]
     }
   }
 }
