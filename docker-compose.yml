@@ -1,0 +1,60 @@
+# Backend deployment: database, migrations and API. The frontend runs on Vercel.
+# Copy .env.example to .env, fill it in, then: docker compose up -d --build
+# (packages/db/docker-compose.yml is only the database for local development.)
+name: keynest
+
+x-database-url: &database-url postgresql://postgres:${POSTGRES_PASSWORD:?set it in .env}@db:5432/keynest
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+      POSTGRES_DB: keynest
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "keynest"]
+      interval: 5s
+      retries: 20
+
+  # Applies the database migrations, then exits.
+  migrate:
+    image: ${API_IMAGE:-keynest-api}
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    working_dir: /app/packages/db
+    command: ["node_modules/.bin/drizzle-kit", "migrate"]
+    environment:
+      DATABASE_URL: *database-url
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: ${API_IMAGE:-keynest-api}
+    restart: unless-stopped
+    ports:
+      # Only this machine: your HTTPS reverse proxy forwards to this port.
+      - "127.0.0.1:${API_PORT:-4000}:4000"
+    environment:
+      PORT: 4000
+      DATABASE_URL: *database-url
+      APP_URL: ${APP_URL:?set it in .env}
+      KAEL_ISSUER: ${KAEL_ISSUER:-https://api.kael.devclubxnst.com}
+      KAEL_CLIENT_ID: ${KAEL_CLIENT_ID:?set it in .env}
+      KAEL_CLIENT_SECRET: ${KAEL_CLIENT_SECRET:?set it in .env}
+      KAEL_REDIRECT_URI: ${APP_URL:?set it in .env}/api/auth/callback
+      MACHINE_JWT_SECRET: ${MACHINE_JWT_SECRET:?set it in .env}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  pgdata:

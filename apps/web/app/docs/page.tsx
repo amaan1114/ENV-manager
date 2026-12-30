@@ -1,6 +1,6 @@
 import { CodeBlock } from "../../components/ui/CodeBlock";
 import { StartButton } from "../../components/landing/StartButton";
-import { apiUrl, exampleCode } from "../../lib/snippets";
+import { exampleCode } from "../../lib/snippets";
 import { DocsNav } from "./DocsNav";
 
 const install = `# In the Keynest repository
@@ -42,17 +42,12 @@ const options = [
   ["clientId", "The machine identity's client ID."],
   ["clientSecret", "The machine identity's client secret."],
   ["privateKey", "The PEM text of the environment's private key."],
-  [
-    "apiUrl",
-    `Your Keynest API, here ${apiUrl}. Defaults to http://localhost:4000.`,
-  ],
 ];
 
 const practices = [
   "Never commit the client secret or private key to git.",
   "Use a separate machine identity for each app and environment.",
   "Never log process.env or secret values.",
-  "Use HTTPS for any API that isn't on your own machine.",
   "Revoke an identity as soon as it might be exposed.",
   "Keep a backup of each private key. It cannot be recovered.",
 ];

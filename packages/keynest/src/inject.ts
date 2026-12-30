@@ -7,7 +7,6 @@ type LoadEnvOptions = {
   clientId: string;
   clientSecret: string;
   privateKey: string;
-  apiUrl?: string;
 };
 
 // Loads your secrets into process.env. Existing variables are overwritten.
@@ -18,16 +17,10 @@ export async function loadEnv(options: LoadEnvOptions) {
     }
   }
 
-  const {
-    clientId,
-    clientSecret,
-    privateKey,
-    apiUrl = "http://localhost:4000",
-  } = options;
-  const baseUrl = apiUrl.replace(/\/+$/, "");
+  const { clientId, clientSecret, privateKey } = options;
 
-  const token = await getAccessToken(baseUrl, clientId, clientSecret);
-  const secrets = await getSecrets(baseUrl, token);
+  const token = await getAccessToken(clientId, clientSecret);
+  const secrets = await getSecrets(token);
   // Some hosting dashboards store the key on one line with "\n" in it.
   const key = privateKey.replaceAll("\\n", "\n");
   Object.assign(process.env, decryptSecrets(key, secrets));

@@ -1,13 +1,9 @@
 import { requestData } from "./request.js";
 
 // Signs the machine in and returns its short-lived access token.
-export async function getAccessToken(
-  apiUrl: string,
-  clientId: string,
-  clientSecret: string,
-) {
+export async function getAccessToken(clientId: string, clientSecret: string) {
   const data = await requestData<{ token: string }>(
-    `${apiUrl}/machines/token`,
+    "/machines/token",
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },

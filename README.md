@@ -72,7 +72,7 @@ signing out returns to the app.
 
 The web app works without a `.env` file. If your API is not on
 `http://localhost:4000`, copy `apps/web/.env.example` to `apps/web/.env.local`
-and change the addresses.
+and change the address.
 
 ### 3. Start the database
 
@@ -88,6 +88,57 @@ pnpm dev
 ```
 
 Open <http://localhost:3000>. The API runs on <http://localhost:4000>.
+
+## Deploy
+
+### Backend and database (Docker)
+
+[docker-compose.yml](docker-compose.yml) runs the database, the migrations and
+the API. On your server:
+
+```sh
+cp .env.example .env    # then fill it in
+docker compose up -d --build
+```
+
+The API listens on `127.0.0.1:4000`. Put an HTTPS reverse proxy in front of it,
+for example at `https://api.your-domain.com`, so that Vercel and the SDK can
+reach it. Secrets and login cookies must not travel over plain HTTP.
+
+The database is kept in the `pgdata` volume. `docker compose down` keeps it, and
+`docker compose down -v` deletes it.
+
+### Automatic deployment
+
+[.github/workflows/deploy.yml](.github/workflows/deploy.yml) runs on every push
+to `main`: it lints and type-checks, pushes the API image to Docker Hub, then
+starts it on the server over SSH and removes the older Keynest images. The
+server needs Docker with the compose plugin, and an SSH user who can run it.
+
+Add these repository secrets in GitHub:
+
+| Secret               | Value                                        |
+| -------------------- | -------------------------------------------- |
+| `DOCKERHUB_USERNAME` | Docker Hub username                          |
+| `DOCKERHUB_TOKEN`    | Docker Hub access token with read and write  |
+| `SSH_HOST`           | Server IP or hostname                        |
+| `SSH_USER`           | User to deploy as                            |
+| `SSH_PRIVATE_KEY`    | Private key whose public half is on server   |
+| `DEPLOY_PATH`        | Folder on the server, such as `/opt/keynest` |
+| `ENV_FILE`           | The whole `.env`, as in `.env.example`       |
+
+The pipeline rewrites the server's `.env` from `ENV_FILE` on every run, so change
+settings in that secret, not on the server.
+
+### Frontend (Vercel)
+
+1. Import the repository and set **Root Directory** to `apps/web`.
+2. Set the `API_URL` environment variable to your API's HTTPS address.
+3. Deploy, then set `APP_URL` in the server's `.env` to the Vercel address and
+   run `docker compose up -d` again.
+
+In Kael, register `<APP_URL>/api/auth/callback` as a redirect URI and
+`<APP_URL>` as a post-logout redirect URI.
 
 ## Use your secrets in an app
 
@@ -116,6 +167,8 @@ PRIVATE_KEY="-----BEGIN PRIVATE KEY-----
 -----END PRIVATE KEY-----"
 ```
 
+The SDK always connects to `https://api-keynest.devclubxnst.com`.
+
 Load the secrets before the rest of your app:
 
 ```js
@@ -124,7 +177,6 @@ import dotenv from "dotenv";
 dotenv.config();
 
 await loadEnv({
-  apiUrl: "http://localhost:4000",
   clientId: process.env.KEYNEST_CLIENT_ID,
   clientSecret: process.env.KEYNEST_CLIENT_SECRET,
   privateKey: process.env.PRIVATE_KEY,

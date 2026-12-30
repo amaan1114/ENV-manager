@@ -8,7 +8,6 @@ import dotenv from "dotenv";
 dotenv.config();
 
 await loadEnv({
-  apiUrl: "http://localhost:4000",
   clientId: process.env.KEYNEST_CLIENT_ID,
   clientSecret: process.env.KEYNEST_CLIENT_SECRET,
   privateKey: process.env.PRIVATE_KEY,

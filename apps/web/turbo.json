@@ -3,10 +3,10 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "env": ["API_URL", "NEXT_PUBLIC_API_URL"]
+      "env": ["API_URL"]
     },
     "dev": {
-      "passThroughEnv": ["API_URL", "NEXT_PUBLIC_API_URL"]
+      "passThroughEnv": ["API_URL"]
     }
   }
 }
