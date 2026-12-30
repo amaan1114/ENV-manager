@@ -37,7 +37,7 @@ the values of that environment can't be decrypted.
 | `apps/web`                   | Dashboard, landing page and docs (Next.js) |
 | `apps/api`                   | Backend API (Express)                     |
 | `packages/db`                | Database schema and migrations (Drizzle)  |
-| `packages/keynest`           | The `@devclub/keynest` SDK                |
+| `packages/keynest`           | The `@ghost1411/keynest` SDK                |
 | `packages/ui`                | Shared React components                   |
 | `packages/eslint-config`     | Shared ESLint settings                    |
 | `packages/typescript-config` | Shared TypeScript settings                |
@@ -143,7 +143,7 @@ In Kael, register `<APP_URL>/api/auth/callback` as a redirect URI and
 ## Use your secrets in an app
 
 ```sh
-npm install @devclub/keynest dotenv
+npm install @ghost1411/keynest dotenv
 ```
 
 Put the machine credentials and the private key in your app's `.env` file, and
@@ -162,7 +162,7 @@ The SDK always connects to `https://api-keynest.devclubxnst.com`.
 Load the secrets before the rest of your app:
 
 ```js
-import { loadEnv } from "@devclub/keynest";
+import { loadEnv } from "@ghost1411/keynest";
 import dotenv from "dotenv";
 dotenv.config();
 

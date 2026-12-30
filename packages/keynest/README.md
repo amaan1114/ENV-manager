@@ -1,4 +1,4 @@
-# @devclub/keynest
+# @ghost1411/keynest
 
 Load your [Keynest](https://keynest.devclubxnst.com) secrets into
 `process.env`. Values are downloaded encrypted and decrypted on your machine.
@@ -8,7 +8,7 @@ Requires Node.js 20 or newer.
 ## Install
 
 ```sh
-npm install @devclub/keynest dotenv
+npm install @ghost1411/keynest dotenv
 ```
 
 ## Set up
@@ -34,7 +34,7 @@ PRIVATE_KEY="-----BEGIN PRIVATE KEY-----
 This is an ES module, so it uses `import` and top-level `await`.
 
 ```js
-import { loadEnv } from "@devclub/keynest";
+import { loadEnv } from "@ghost1411/keynest";
 import dotenv from "dotenv";
 dotenv.config();
 

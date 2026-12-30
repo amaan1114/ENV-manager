@@ -3,7 +3,7 @@ import { StartButton } from "../../components/landing/StartButton";
 import { exampleCode } from "../../lib/snippets";
 import { DocsNav } from "./DocsNav";
 
-const install = `npm install @devclub/keynest dotenv`;
+const install = `npm install @ghost1411/keynest dotenv`;
 
 const envFile = `KEYNEST_CLIENT_ID=your_client_id
 KEYNEST_CLIENT_SECRET=your_client_secret

@@ -1,5 +1,5 @@
 {
-  "name": "@devclub/keynest",
+  "name": "@ghost1411/keynest",
   "version": "0.1.0",
   "description": "Load Keynest secrets into process.env",
   "keywords": [

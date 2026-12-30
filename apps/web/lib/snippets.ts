@@ -1,4 +1,4 @@
-export const exampleCode = `import { loadEnv } from "@devclub/keynest";
+export const exampleCode = `import { loadEnv } from "@ghost1411/keynest";
 import dotenv from "dotenv";
 dotenv.config();
 
