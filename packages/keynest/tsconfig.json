@@ -5,7 +5,7 @@
     "types": ["node"],
     "rootDir": "src",
     "outDir": "dist",
-    "declaration": false,
+    "declaration": true,
     "declarationMap": false
   },
   "include": ["src"]

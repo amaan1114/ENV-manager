@@ -65,7 +65,7 @@ export async function callbackController(
     const options = { ...cookieOptions, maxAge: tokens.expires_in * 1000 };
     res.cookie("access_token", tokens.access_token, options);
     res.cookie("id_token", tokens.id_token, options);
-    res.redirect(env.appUrl);
+    res.redirect(`${env.appUrl}/dashboard`);
   } catch (error) {
     next(error);
   }

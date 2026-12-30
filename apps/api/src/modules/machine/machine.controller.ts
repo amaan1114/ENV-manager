@@ -2,6 +2,7 @@ import type { Request, Response, NextFunction } from "express";
 import { HttpError } from "../../utils/httpError.js";
 import { httpResponse } from "../../utils/httpResponse.js";
 import {
+  authenticateMachine,
   createMachine,
   findMachine,
   listMachines,
@@ -9,6 +10,31 @@ import {
 } from "./machine.service.js";
 
 type MachineRequest = Request<{ id: string }>;
+
+export async function machineAuthController(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    const { clientId, clientSecret } = req.body ?? {};
+    if (typeof clientId !== "string" || typeof clientSecret !== "string") {
+      throw new HttpError(
+        req,
+        res,
+        400,
+        "clientId and clientSecret are required",
+      );
+    }
+    const result = await authenticateMachine(clientId, clientSecret);
+    if (!result) {
+      throw new HttpError(req, res, 401, "Invalid client credentials");
+    }
+    httpResponse(req, res, 200, "Authenticated", result);
+  } catch (error) {
+    next(error);
+  }
+}
 
 export async function createMachineController(
   req: Request,

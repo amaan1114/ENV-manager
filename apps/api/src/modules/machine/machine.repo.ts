@@ -59,3 +59,15 @@ export async function selectMachine(userId: string, id: string) {
 export async function deleteMachineRow(id: string) {
   await db.delete(machineIdentities).where(eq(machineIdentities.id, id));
 }
+
+export async function selectMachineByClientId(clientId: string) {
+  const [machine] = await db
+    .select({
+      id: machineIdentities.id,
+      environmentId: machineIdentities.environmentId,
+      clientSecretHash: machineIdentities.clientSecretHash,
+    })
+    .from(machineIdentities)
+    .where(eq(machineIdentities.clientId, clientId));
+  return machine;
+}

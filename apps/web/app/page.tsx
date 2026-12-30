@@ -1,102 +1,179 @@
-import Image, { type ImageProps } from "next/image";
-import { Button } from "@repo/ui/button";
-import styles from "./page.module.css";
+import Link from "next/link";
+import { FloatingBoxes } from "../components/landing/FloatingBoxes";
+import { Scramble } from "../components/landing/Scramble";
+import { SeamDemo } from "../components/landing/SeamDemo";
+import { SiteFooter } from "../components/landing/SiteFooter";
+import { SiteNav } from "../components/landing/SiteNav";
+import { Spotlight } from "../components/landing/Spotlight";
+import { StartButton } from "../components/landing/StartButton";
+import { Ticker } from "../components/landing/Ticker";
+import { CodeBlock } from "../components/ui/CodeBlock";
+import { exampleCode } from "../lib/snippets";
+import "./landing.css";
 
-type Props = Omit<ImageProps, "src"> & {
-  srcLight: string;
-  srcDark: string;
-};
+const problems = [
+  [
+    "One .env file per environment, all drifting apart.",
+    "Each project keeps its environments and their secrets in one place.",
+  ],
+  [
+    "Passwords pasted into chat, servers and CI.",
+    "Each app gets its own machine identity, which you can revoke.",
+  ],
+  [
+    "Production values saved in plain text.",
+    "Values are stored encrypted. Keynest doesn't keep the private key.",
+  ],
+  [
+    "No clear answer to which app reads what.",
+    "A machine identity reads exactly one environment.",
+  ],
+];
 
-const ThemeImage = (props: Props) => {
-  const { srcLight, srcDark, ...rest } = props;
+const steps = [
+  [
+    "Create a project and its environments",
+    "Each new environment gives you a private key, once. Save it where your app runs.",
+    <div key="environments" className="art stack">
+      <code>development</code>
+      <code>staging</code>
+      <code>production</code>
+    </div>,
+  ],
+  [
+    "Add your secrets",
+    "The server encrypts each value with the environment's public key before storing it.",
+    <div key="secrets" className="art travel">
+      <code>value</code>
+      <span className="wire">
+        <i />
+      </span>
+      <code>locked</code>
+    </div>,
+  ],
+  [
+    "Connect your app",
+    "Create a machine identity, give its credentials to your app and call the SDK.",
+    <div key="app" className="art travel">
+      <code>Keynest</code>
+      <span className="wire">
+        <i />
+      </span>
+      <code>your app</code>
+    </div>,
+  ],
+] as const;
 
+const features = [
+  ["One place for secrets", "Saved values are never shown again."],
+  ["Environments", "Each one has its own key pair."],
+  ["Machine identities", "The client secret is stored only as a hash."],
+  ["Injection at startup", "The SDK decrypts on your machine."],
+  ["Short-lived access", "Machine tokens last 15 minutes."],
+  ["Small integration", "One await call. No agent to run."],
+];
+
+const lock = [
+  "Your value",
+  "Encrypted with a new AES-256-GCM key",
+  "That key wrapped with RSA-4096",
+  "Stored",
+];
+
+export default function LandingPage() {
   return (
-    <>
-      <Image {...rest} src={srcLight} className="imgLight" />
-      <Image {...rest} src={srcDark} className="imgDark" />
-    </>
-  );
-};
+    <div className="site">
+      <SiteNav />
+      <main>
+        <section className="hero">
+          <Spotlight />
+          <FloatingBoxes />
+          <h1 aria-label="Stop passing .env files around.">
+            Stop passing
+            <br />
+            <Scramble text=".env files around." />
+          </h1>
+          <p>
+            Keynest stores your secrets encrypted and loads them into your
+            Node.js app when it starts.
+          </p>
+          <div className="actions">
+            <StartButton large />
+            <Link className="button large" href="/docs">
+              Read documentation
+            </Link>
+          </div>
+          <SeamDemo />
+        </section>
 
-export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <ThemeImage
-          className={styles.logo}
-          srcLight="turborepo-dark.svg"
-          srcDark="turborepo-light.svg"
-          alt="Turborepo logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>apps/web/app/page.tsx</code>
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+        <Ticker />
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new/clone?demo-description=Learn+to+implement+a+monorepo+with+a+two+Next.js+sites+that+has+installed+three+local+packages.&demo-image=%2F%2Fimages.ctfassets.net%2Fe5382hct74si%2F4K8ZISWAzJ8X1504ca0zmC%2F0b21a1c6246add355e55816278ef54bc%2FBasic.png&demo-title=Monorepo+with+Turborepo&demo-url=https%3A%2F%2Fexamples-basic-web.vercel.sh%2F&from=templates&project-name=Monorepo+with+Turborepo&repository-name=monorepo-turborepo&repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fturborepo%2Ftree%2Fmain%2Fexamples%2Fbasic&root-directory=apps%2Fdocs&skippable-integrations=1&teamSlug=vercel&utm_source=create-turbo"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://turborepo.dev/docs?utm_source"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
-        <Button appName="web" className={styles.secondary}>
-          Open alert
-        </Button>
+        <section id="product" className="band">
+          <h2 className="reveal">The .env problem</h2>
+          <ul className="problems reveal">
+            {problems.map(([problem, answer]) => (
+              <li key={problem}>
+                <p>{problem}</p>
+                <p>{answer}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="how" className="band">
+          <h2 className="reveal">How it works</h2>
+          <ol className="steps reveal">
+            {steps.map(([title, text, art]) => (
+              <li key={title}>
+                {art}
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="security" className="band">
+          <h2 className="reveal">What you get</h2>
+          <dl className="features reveal">
+            {features.map(([name, text]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+          <ol className="lock reveal" aria-label="How a value is encrypted">
+            {lock.map((stage) => (
+              <li key={stage}>{stage}</li>
+            ))}
+          </ol>
+          <p className="fine">
+            This is not end-to-end encryption: the server receives the plain
+            value when you save it, then encrypts it. Lose a private key and its
+            secrets cannot be recovered.
+          </p>
+        </section>
+
+        <section id="integrate" className="band integrate">
+          <div>
+            <h2 className="reveal">One call, then plain process.env</h2>
+            <p className="muted">
+              The SDK isn&apos;t on npm yet.{" "}
+              <Link href="/docs">Install it</Link> from a packed tarball.
+            </p>
+          </div>
+          <div className="reveal">
+            <CodeBlock title="app.js" code={exampleCode} />
+          </div>
+        </section>
+
+        <section className="band closing reveal">
+          <h2>Load your first secret.</h2>
+          <StartButton large />
+        </section>
       </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://vercel.com/templates?search=turborepo&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://turborepo.dev?utm_source=create-turbo"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to turborepo.dev →
-        </a>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

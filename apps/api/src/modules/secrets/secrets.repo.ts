@@ -67,3 +67,11 @@ export async function updateSecretValue(id: string, encryptedValue: string) {
 export async function deleteSecretRow(id: string) {
   await db.delete(secrets).where(eq(secrets.id, id));
 }
+
+export function selectEnvironmentSecrets(environmentId: string) {
+  return db
+    .select({ key: secrets.key, encryptedValue: secrets.encryptedValue })
+    .from(secrets)
+    .where(eq(secrets.environmentId, environmentId))
+    .orderBy(secrets.createdAt);
+}

@@ -1,10 +1,13 @@
 {
-  "name": "keynest",
+  "name": "@devclub/keynest",
   "version": "0.1.0",
-  "description": "Command line tool for KeyNest",
+  "description": "Load KeyNest secrets into process.env",
   "type": "module",
-  "bin": {
-    "keynest": "dist/index.js"
+  "exports": {
+    ".": "./dist/inject.js"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "files": [
     "dist"

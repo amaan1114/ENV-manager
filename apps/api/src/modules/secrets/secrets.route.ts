@@ -5,12 +5,17 @@ import {
   deleteSecretController,
   getSecretController,
   listSecretsController,
+  machineSecretsController,
   updateSecretController,
 } from "./secrets.controller.js";
+import { machineAuth } from "./secrets.middleware.js";
 
 export const secretsRouter: Router = Router();
 
-// Every secret route needs a signed-in user.
+// Machines use their token, so this comes before requireAuth and "/:id".
+secretsRouter.get("/machine", machineAuth, machineSecretsController);
+
+// Every route below needs a signed-in user.
 secretsRouter.use(requireAuth);
 
 secretsRouter.post("/", createSecretController);

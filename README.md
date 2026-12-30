@@ -1,159 +1,150 @@
-# Turborepo starter
+# Keynest
 
-This Turborepo starter is maintained by the Turborepo core team.
+A secrets manager for developers. Store environment variables per project and
+environment, then load them into your Node.js app instead of passing `.env`
+files around.
 
-## Using this example
+## Features
 
-Run the following command:
+- Projects and environments, such as development and production
+- Add secrets one at a time, paste a whole `.env` file, or import it
+- Values are encrypted before they are stored, and the dashboard never shows
+  them again
+- Machine identities that give a server or CI job access to one environment
+- A Node.js SDK that loads the secrets into `process.env`
+- Sign in with Kael
 
-```sh
-npx create-turbo@latest
-```
+## How it works
 
-## What's inside?
+1. When you create an environment, Keynest generates an RSA-4096 key pair. It
+   keeps the public key and shows you the private key **once**.
+2. Each value is encrypted with its own AES-256-GCM key, which is then
+   encrypted with the environment's public key.
+3. You create a machine identity for the environment and get a client ID and a
+   client secret. The secret is also shown only once.
+4. The SDK signs in with those credentials, gets a token that lasts 15 minutes,
+   downloads the encrypted values and decrypts them on your machine with the
+   private key.
 
-This Turborepo includes the following packages/apps:
+Keynest is not end-to-end encrypted: the API receives each value in plain text
+when you save it, and encrypts it before storing it. If you lose a private key,
+the values of that environment can't be decrypted.
 
-### Apps and Packages
+## Project layout
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+| Path                         | What it is                                |
+| ---------------------------- | ----------------------------------------- |
+| `apps/web`                   | Dashboard, landing page and docs (Next.js) |
+| `apps/api`                   | Backend API (Express)                     |
+| `packages/db`                | Database schema and migrations (Drizzle)  |
+| `packages/keynest`           | The `@devclub/keynest` SDK                |
+| `packages/ui`                | Shared React components                   |
+| `packages/eslint-config`     | Shared ESLint settings                    |
+| `packages/typescript-config` | Shared TypeScript settings                |
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+## Run it locally
 
-### Utilities
+You need Node.js 24 or later, pnpm, Docker (or your own PostgreSQL) and a Kael
+application.
 
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo build
-pnpm exec turbo build
-pnpm exec turbo build
-```
-
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+### 1. Install
 
 ```sh
-turbo build --filter=docs
+pnpm install
 ```
 
-Without global `turbo`:
+### 2. Set the environment variables
 
 ```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
+cp apps/api/.env.example apps/api/.env
+cp packages/db/.env.example packages/db/.env
 ```
 
-### Develop
+In `apps/api/.env`, fill in:
 
-To develop all apps and packages, run the following command:
+- `KAEL_CLIENT_ID` and `KAEL_CLIENT_SECRET` from the Kael console
+- `KAEL_REDIRECT_URI`: register the same address in Kael
+  (`http://localhost:4000/auth/callback`)
+- `MACHINE_JWT_SECRET`: generate one with `openssl rand -base64 32`
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+Also register `http://localhost:3000` in Kael as a post-logout redirect URI, so
+signing out returns to the app.
+
+The web app works without a `.env` file. If your API is not on
+`http://localhost:4000`, copy `apps/web/.env.example` to `apps/web/.env.local`
+and change the addresses.
+
+### 3. Start the database
 
 ```sh
-cd my-turborepo
-turbo dev
+docker compose -f packages/db/docker-compose.yml up -d
+pnpm db:migrate
 ```
 
-Without global `turbo`, use your package manager:
+### 4. Start the apps
 
 ```sh
-cd my-turborepo
-npx turbo dev
-pnpm exec turbo dev
-pnpm exec turbo dev
+pnpm dev
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+Open <http://localhost:3000>. The API runs on <http://localhost:4000>.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+## Use your secrets in an app
+
+The SDK is not on npm yet, so build and pack it from this repository:
 
 ```sh
-turbo dev --filter=web
+cd packages/keynest
+pnpm build
+pnpm pack
 ```
 
-Without global `turbo`:
+Then, in your own app:
 
 ```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
+npm install /path/to/devclub-keynest-0.1.0.tgz dotenv
 ```
 
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+Put the machine credentials and the private key in your app's `.env` file, and
+don't commit it:
 
 ```sh
-cd my-turborepo
-turbo login
+KEYNEST_CLIENT_ID=your_client_id
+KEYNEST_CLIENT_SECRET=your_client_secret
+PRIVATE_KEY="-----BEGIN PRIVATE KEY-----
+...
+-----END PRIVATE KEY-----"
 ```
 
-Without global `turbo`, use your package manager:
+Load the secrets before the rest of your app:
 
-```sh
-cd my-turborepo
-npx turbo login
-pnpm exec turbo login
-pnpm exec turbo login
+```js
+import { loadEnv } from "@devclub/keynest";
+import dotenv from "dotenv";
+dotenv.config();
+
+await loadEnv({
+  apiUrl: "http://localhost:4000",
+  clientId: process.env.KEYNEST_CLIENT_ID,
+  clientSecret: process.env.KEYNEST_CLIENT_SECRET,
+  privateKey: process.env.PRIVATE_KEY,
+});
+
+// Import code that reads your secrets only after loadEnv has finished.
+await import("./server.js");
 ```
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+## Commands
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
+Run these from the root of the repository.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-pnpm exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+| Command            | What it does                            |
+| ------------------ | --------------------------------------- |
+| `pnpm dev`         | Starts the apps and watches for changes |
+| `pnpm build`       | Builds everything                       |
+| `pnpm lint`        | Runs ESLint                             |
+| `pnpm check-types` | Checks the TypeScript types             |
+| `pnpm format`      | Formats the code with Prettier          |
+| `pnpm db:generate` | Creates a migration from the schema     |
+| `pnpm db:migrate`  | Applies migrations                      |
+| `pnpm db:studio`   | Opens Drizzle Studio                    |

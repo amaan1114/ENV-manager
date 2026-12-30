@@ -5,6 +5,7 @@ import {
   changeSecret,
   createSecret,
   findSecret,
+  getMachineSecrets,
   listSecrets,
   removeSecret,
 } from "./secrets.service.js";
@@ -18,6 +19,19 @@ function readField(req: Request, res: Response, field: string) {
     throw new HttpError(req, res, 400, `${field} is required`);
   }
   return text;
+}
+
+export async function machineSecretsController(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    const secrets = await getMachineSecrets(res.locals.environmentId);
+    httpResponse(req, res, 200, "OK", secrets);
+  } catch (error) {
+    next(error);
+  }
 }
 
 export async function createSecretController(

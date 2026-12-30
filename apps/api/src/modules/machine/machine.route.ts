@@ -5,11 +5,15 @@ import {
   deleteMachineController,
   getMachineController,
   listMachinesController,
+  machineAuthController,
 } from "./machine.controller.js";
 
 export const machineRouter: Router = Router();
 
-// Every machine route needs a signed-in user.
+// Machines sign in with their own credentials, so this comes before requireAuth.
+machineRouter.post("/token", machineAuthController);
+
+// Every route below needs a signed-in user.
 machineRouter.use(requireAuth);
 
 machineRouter.post("/", createMachineController);

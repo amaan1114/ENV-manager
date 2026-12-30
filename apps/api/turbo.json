@@ -14,7 +14,8 @@
         "KAEL_ISSUER",
         "KAEL_CLIENT_ID",
         "KAEL_CLIENT_SECRET",
-        "KAEL_REDIRECT_URI"
+        "KAEL_REDIRECT_URI",
+        "MACHINE_JWT_SECRET"
       ]
     }
   }
