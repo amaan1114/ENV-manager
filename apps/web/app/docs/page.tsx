@@ -3,13 +3,7 @@ import { StartButton } from "../../components/landing/StartButton";
 import { exampleCode } from "../../lib/snippets";
 import { DocsNav } from "./DocsNav";
 
-const install = `# In the Keynest repository
-pnpm install
-pnpm --filter @devclub/keynest build
-cd packages/keynest && pnpm pack
-
-# In your application
-npm install /path/to/devclub-keynest-0.1.0.tgz dotenv`;
+const install = `npm install @devclub/keynest dotenv`;
 
 const envFile = `KEYNEST_CLIENT_ID=your_client_id
 KEYNEST_CLIENT_SECRET=your_client_secret
@@ -75,16 +69,7 @@ export default function DocsPage() {
         <article className="docs">
           <section id="install">
             <h2>Install</h2>
-            <p>
-              Requires Node.js 20 or newer. The SDK is{" "}
-              <strong>not on npm yet</strong>, so install it from a packed
-              tarball.
-            </p>
-            <p className="notice">
-              <code>@devclub/keynest</code> is the package name. Until it is
-              published, <code>npm install @devclub/keynest</code> won&apos;t
-              work.
-            </p>
+            <p>Requires Node.js 20 or newer.</p>
             <CodeBlock title="terminal" code={install} />
           </section>
 

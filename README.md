@@ -142,18 +142,8 @@ In Kael, register `<APP_URL>/api/auth/callback` as a redirect URI and
 
 ## Use your secrets in an app
 
-The SDK is not on npm yet, so build and pack it from this repository:
-
 ```sh
-cd packages/keynest
-pnpm build
-pnpm pack
-```
-
-Then, in your own app:
-
-```sh
-npm install /path/to/devclub-keynest-0.1.0.tgz dotenv
+npm install @devclub/keynest dotenv
 ```
 
 Put the machine credentials and the private key in your app's `.env` file, and

@@ -1,10 +1,22 @@
 {
   "name": "@devclub/keynest",
   "version": "0.1.0",
-  "description": "Load KeyNest secrets into process.env",
+  "description": "Load Keynest secrets into process.env",
+  "keywords": [
+    "keynest",
+    "secrets",
+    "env",
+    "dotenv",
+    "environment-variables"
+  ],
+  "homepage": "https://keynest.devclubxnst.com/docs",
+  "license": "MIT",
   "type": "module",
   "exports": {
-    ".": "./dist/inject.js"
+    ".": {
+      "types": "./dist/inject.d.ts",
+      "default": "./dist/inject.js"
+    }
   },
   "publishConfig": {
     "access": "public"
