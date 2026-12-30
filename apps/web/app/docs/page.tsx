@@ -2,8 +2,7 @@ import { CodeBlock } from "../../components/ui/CodeBlock";
 import { StartButton } from "../../components/landing/StartButton";
 import { exampleCode } from "../../lib/snippets";
 import { DocsNav } from "./DocsNav";
-
-const install = `npm install @ghost1411/keynest dotenv`;
+import { InstallCommand } from "./InstallCommand";
 
 const envFile = `KEYNEST_CLIENT_ID=your_client_id
 KEYNEST_CLIENT_SECRET=your_client_secret
@@ -70,7 +69,7 @@ export default function DocsPage() {
           <section id="install">
             <h2>Install</h2>
             <p>Requires Node.js 20 or newer.</p>
-            <CodeBlock title="terminal" code={install} />
+            <InstallCommand />
           </section>
 
           <section id="identity">
