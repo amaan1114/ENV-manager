@@ -22,6 +22,7 @@ createServer((request, response) => {
 const run = `node app.js`;
 
 const sections = [
+  { id: "ai", title: "Set up with AI" },
   { id: "install", title: "Install" },
   { id: "identity", title: "Create a machine identity" },
   { id: "credentials", title: "Provision the credentials" },
@@ -66,6 +67,19 @@ export default function DocsPage() {
         <DocsNav sections={sections} />
 
         <article className="docs">
+          <section id="ai">
+            <h2>Set up with AI</h2>
+            <p>
+              Copy this URL into your AI assistant and ask it to set up Keynest
+              in your project. It adds the code and tells you which variables to
+              fill in. Keep your secrets and private key out of the chat.
+            </p>
+            <CodeBlock
+              title="llms.txt"
+              code="https://keynest.devclubxnst.com/llms.txt"
+            />
+          </section>
+
           <section id="install">
             <h2>Install</h2>
             <p>Requires Node.js 20 or newer.</p>
