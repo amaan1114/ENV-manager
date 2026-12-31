@@ -11,13 +11,14 @@ import { JsonLd } from "../components/seo/JsonLd";
 import { CodeBlock } from "../components/ui/CodeBlock";
 import { pageMetadata, siteName, siteUrl } from "../lib/site";
 import { exampleCode } from "../lib/snippets";
+import { LanguagePicker } from "./docs/LanguagePicker";
 import "./landing.css";
 
 const description =
-  "Keynest is a secrets manager for Node.js developers. Store environment variables encrypted and load them into your app when it starts.";
+  "Keynest is a secrets manager for developers. Store environment variables encrypted and load them into your app when it starts.";
 
 export const metadata = pageMetadata(
-  "Keynest: secrets manager for Node.js environment variables",
+  "Keynest: secrets manager for environment variables",
   description,
   "/",
 );
@@ -55,7 +56,7 @@ const structuredData = {
 const questions = [
   [
     "What is Keynest?",
-    "Keynest is a secrets manager for developers. You store environment variables for each project and environment, and a Node.js SDK loads them into process.env when your app starts.",
+    "Keynest is a secrets manager for developers. You store environment variables for each project and environment, and your app loads them when it starts, using the Node.js SDK or the HTTP API.",
   ],
   [
     "Can I import an existing .env file?",
@@ -71,7 +72,7 @@ const questions = [
   ],
   [
     "Which apps can use it?",
-    "Node.js 20 or newer, using the @ghost1411/keynest package from npm.",
+    "Node.js 20 or newer can use the @ghost1411/keynest package from npm. Apps in other languages call the HTTP API and decrypt the values themselves.",
   ],
 ];
 
@@ -158,8 +159,8 @@ export default function LandingPage() {
             <Scramble text=".env files around." />
           </h1>
           <p>
-            Keynest stores your secrets encrypted and loads them into your
-            Node.js app when it starts.
+            Keynest stores your secrets encrypted and loads them into your app
+            when it starts.
           </p>
           <div className="actions">
             <StartButton large />
@@ -195,6 +196,17 @@ export default function LandingPage() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section id="languages" className="band">
+          <h2 className="reveal">Use it from your language</h2>
+          <p className="muted intro">
+            Node.js has an SDK. Python, Go, Rust and other languages use the
+            HTTP API, with ready examples. Pick yours to see the steps.
+          </p>
+          <div className="reveal">
+            <LanguagePicker large />
+          </div>
         </section>
 
         <section id="security" className="band">

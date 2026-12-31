@@ -14,7 +14,7 @@ export function pageMetadata(
     url: "/opengraph-image",
     width: 1200,
     height: 630,
-    alt: "Keynest: a secrets manager for Node.js developers",
+    alt: "Keynest: a secrets manager for developers",
   };
 
   return {

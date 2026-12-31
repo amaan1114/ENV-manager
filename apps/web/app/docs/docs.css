@@ -110,6 +110,10 @@
   background: var(--surface);
   color: var(--text);
 }
+.docs p a {
+  color: var(--accent);
+  text-decoration: underline;
+}
 .docs .notice {
   margin: 0;
   max-width: none;
@@ -177,6 +181,24 @@
   padding: 20px;
   background: var(--bg);
   transition: background 0.3s;
+}
+
+.example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 16px;
+}
+.example[hidden],
+.checklist[hidden] {
+  display: none;
+}
+.checklist {
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+  padding-left: 20px;
+  color: #c6c5cd;
 }
 
 @media (max-width: 900px) {

@@ -724,6 +724,49 @@ label.button:focus-within {
   }
 }
 
+/* Square language tiles */
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.tiles a {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s,
+    translate 0.25s var(--ease);
+}
+.tiles a:hover {
+  translate: 0 -4px;
+  color: var(--text);
+  background: var(--surface);
+}
+.tiles a[aria-current] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+}
+
+@media (max-width: 640px) {
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tiles a {
+    width: auto;
+  }
+}
+
 /* Code blocks and docs */
 .code {
   min-width: 0;
@@ -743,6 +786,7 @@ label.button:focus-within {
   font-size: 0.85rem;
 }
 .code pre {
+  tab-size: 4;
   overflow-x: auto;
   padding: 16px;
   line-height: 1.7;

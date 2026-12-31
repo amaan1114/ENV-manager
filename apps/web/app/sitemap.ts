@@ -3,7 +3,7 @@ import { siteUrl } from "../lib/site";
 
 // Only public pages that should appear in search results.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["/", "/docs", "/feedback"].map((path) => ({
+  return ["/", "/docs", "/docs/api", "/feedback"].map((path) => ({
     url: `${siteUrl}${path}`,
   }));
 }

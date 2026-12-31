@@ -3,7 +3,7 @@ import { join } from "node:path";
 import process from "node:process";
 import { ImageResponse } from "next/og";
 
-export const alt = "Keynest: a secrets manager for Node.js developers";
+export const alt = "Keynest: a secrets manager for developers";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -39,7 +39,7 @@ export default async function Image() {
       <div style={{ marginTop: 50, fontSize: 84 }}>Stop passing</div>
       <div style={{ fontSize: 84, color: "#fdbb1b" }}>.env files around.</div>
       <div style={{ marginTop: 40, fontSize: 32, color: "#9a99a3" }}>
-        Encrypted secrets for your Node.js apps
+        Encrypted secrets for your apps
       </div>
     </div>,
     size,

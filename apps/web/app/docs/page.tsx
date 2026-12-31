@@ -4,6 +4,7 @@ import { CodeBlock } from "../../components/ui/CodeBlock";
 import { StartButton } from "../../components/landing/StartButton";
 import { exampleCode } from "../../lib/snippets";
 import { DocsNav } from "./DocsNav";
+import { LanguagePicker } from "./LanguagePicker";
 import { InstallCommand } from "./InstallCommand";
 
 const title = "Keynest SDK documentation: load secrets in Node.js";
@@ -30,6 +31,7 @@ createServer((request, response) => {
 const run = `node app.js`;
 
 const sections = [
+  { id: "language", title: "Choose your language" },
   { id: "ai", title: "Set up with AI" },
   { id: "install", title: "Install" },
   { id: "identity", title: "Create a machine identity" },
@@ -84,6 +86,11 @@ export default function DocsPage() {
         <DocsNav sections={sections} />
 
         <article className="docs">
+          <section id="language">
+            <h2>Choose your language</h2>
+            <LanguagePicker selected="Node.js" />
+          </section>
+
           <section id="ai">
             <h2>Set up with AI</h2>
             <p>

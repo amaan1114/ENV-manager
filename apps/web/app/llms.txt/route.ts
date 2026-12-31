@@ -1,3 +1,4 @@
+import { rules, userSteps, variables } from "../../lib/aiGuide";
 import { exampleCode } from "../../lib/snippets";
 
 // Instructions an AI assistant can follow to set up the SDK in a project.
@@ -10,18 +11,14 @@ const guide = `# Keynest
 You are an AI assistant setting up Keynest in the user's project. Follow the
 steps in order.
 
-## Rules
-
-- Never ask the user to paste a client secret, private key or secret value into
-  the chat. They add these to files and dashboards themselves.
-- Never print, log or commit those values.
-- Do not overwrite existing lines in .env.
+${rules}
 - There is no API address to configure. It is built into the SDK.
 
 ## 1. Check the project
 
-- It must be a Node.js project on Node.js 20 or newer. The SDK does not run in
-  browsers, and its secrets must never reach browser code.
+- This guide is for Node.js 20 or newer. For another language, follow one of
+  these instead: https://keynest.devclubxnst.com/llms/python.txt, go.txt,
+  rust.txt or other.txt in the same folder.
 - The SDK is an ES module. In a CommonJS project, load it with
   \`const { loadEnv } = await import("@ghost1411/keynest")\` inside an async
   function.
@@ -51,31 +48,11 @@ NEXT_PUBLIC_ ones, are not covered.
 
 ## 4. Add the variables
 
-Add .env to .gitignore. Then add these lines to .env with empty values:
-
-\`\`\`sh
-KEYNEST_CLIENT_ID=
-KEYNEST_CLIENT_SECRET=
-PRIVATE_KEY=""
-\`\`\`
+${variables}
 
 ## 5. Tell the user what to provide
 
-Tell the user to fill in the three variables from
-https://keynest.devclubxnst.com:
-
-1. Open a project, then create or open an environment. When an environment is
-   created, its private key is shown once. PRIVATE_KEY is that key, in quotes,
-   with its line breaks kept. A lost key cannot be recovered; the user needs a
-   new environment.
-2. Add the secrets to that environment. A whole .env file can be pasted or
-   imported.
-3. Under Machine identities, create one for the same environment.
-   KEYNEST_CLIENT_ID is its client ID. KEYNEST_CLIENT_SECRET is its client
-   secret, shown once.
-
-On a server or CI, set the same three variables in its settings. PRIVATE_KEY may
-be on one line with \\n between the lines.
+${userSteps}
 
 ## 6. Check it works
 

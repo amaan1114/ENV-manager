@@ -9,8 +9,7 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: siteName, template: `%s | ${siteName}` },
-  description:
-    "Store secrets per environment and load them into your Node.js app.",
+  description: "Store secrets per environment and load them into your app.",
   robots: { "max-image-preview": "large" },
 };
 
