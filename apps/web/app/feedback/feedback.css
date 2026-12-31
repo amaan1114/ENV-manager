@@ -1,0 +1,22 @@
+.feedback {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 72px 24px;
+}
+.feedback h1 {
+  margin-bottom: 12px;
+}
+.feedback > p {
+  margin-bottom: 32px;
+}
+.feedback form {
+  display: grid;
+  gap: 16px;
+}
+.feedback .button {
+  justify-self: start;
+}
+.feedback .trap {
+  position: absolute;
+  left: -9999px;
+}

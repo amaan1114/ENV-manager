@@ -8,6 +8,7 @@ const paths = {
   machine: "M5 4h14v6H5zM5 14h14v6H5zM8 7h.01M8 17h.01",
   activity: "M3 12h4l3-7 4 14 3-7h4",
   docs: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5",
+  feedback: "M4 5h16v11H9l-5 4zM8 9h8M8 12h5",
   menu: "M4 7h16M4 12h16M4 17h16",
   copy: "M9 9h11v11H9zM5 15H4V4h11v1",
   check: "M5 13l4 4L19 7",

@@ -58,10 +58,6 @@ const questions = [
     "Keynest is a secrets manager for developers. You store environment variables for each project and environment, and a Node.js SDK loads them into process.env when your app starts.",
   ],
   [
-    "Is Keynest end-to-end encrypted?",
-    "No. The server receives each value when you save it, then encrypts it with AES-256-GCM and the environment's RSA-4096 public key before storing it. Keynest does not keep the private key.",
-  ],
-  [
     "Can I import an existing .env file?",
     "Yes. Paste the contents of a .env file into the Add secrets form, or import the file, and every line becomes a secret.",
   ],

@@ -29,6 +29,7 @@ export function SiteFooter() {
         <h2>Developers</h2>
         <Link href="/docs">Documentation</Link>
         <Link href="/#integrate">SDK example</Link>
+        <Link href="/feedback">Send feedback</Link>
       </nav>
       <nav aria-label="Account">
         <h2>Account</h2>

@@ -14,6 +14,7 @@ const mainItems: Item[] = [
   { href: "/projects", label: "Projects", icon: "projects", exact: true },
   { href: "/settings", label: "Settings", icon: "settings" },
   { href: "/docs", label: "SDK docs", icon: "docs" },
+  { href: "/feedback", label: "Feedback", icon: "feedback" },
 ];
 
 function Nav({ items }: { items: Item[] }) {
