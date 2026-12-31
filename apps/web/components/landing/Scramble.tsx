@@ -30,7 +30,7 @@ export function Scramble({ text }: { text: string }) {
   // The hidden copy holds the space, so the layout never jumps.
   return (
     <span className="scramble" aria-hidden="true">
-      <span>{text}</span>
+      <span data-text={text} />
       <span>{shown}</span>
     </span>
   );

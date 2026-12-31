@@ -7,9 +7,77 @@ import { SiteNav } from "../components/landing/SiteNav";
 import { Spotlight } from "../components/landing/Spotlight";
 import { StartButton } from "../components/landing/StartButton";
 import { Ticker } from "../components/landing/Ticker";
+import { JsonLd } from "../components/seo/JsonLd";
 import { CodeBlock } from "../components/ui/CodeBlock";
+import { pageMetadata, siteName, siteUrl } from "../lib/site";
 import { exampleCode } from "../lib/snippets";
 import "./landing.css";
+
+const description =
+  "Keynest is a secrets manager for Node.js developers. Store environment variables encrypted and load them into your app when it starts.";
+
+export const metadata = pageMetadata(
+  "Keynest: secrets manager for Node.js environment variables",
+  description,
+  "/",
+);
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: siteName,
+      url: `${siteUrl}/`,
+      logo: `${siteUrl}/keynest-logo.png`,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: siteName,
+      url: `${siteUrl}/`,
+      publisher: { "@id": `${siteUrl}/#organization` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: siteName,
+      url: `${siteUrl}/`,
+      description,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Any",
+      publisher: { "@id": `${siteUrl}/#organization` },
+    },
+  ],
+};
+
+// Answers to common questions. Keep them true to what the product does.
+const questions = [
+  [
+    "What is Keynest?",
+    "Keynest is a secrets manager for developers. You store environment variables for each project and environment, and a Node.js SDK loads them into process.env when your app starts.",
+  ],
+  [
+    "Is Keynest end-to-end encrypted?",
+    "No. The server receives each value when you save it, then encrypts it with AES-256-GCM and the environment's RSA-4096 public key before storing it. Keynest does not keep the private key.",
+  ],
+  [
+    "Can I import an existing .env file?",
+    "Yes. Paste the contents of a .env file into the Add secrets form, or import the file, and every line becomes a secret.",
+  ],
+  [
+    "How does my app read its secrets?",
+    "You create a machine identity for one environment and give your app its client ID, client secret and the private key. The SDK's loadEnv call downloads the encrypted values and decrypts them on your machine.",
+  ],
+  [
+    "What happens if I lose a private key?",
+    "The secrets of that environment cannot be decrypted. Create a new environment, save its private key and add the secrets again.",
+  ],
+  [
+    "Which apps can use it?",
+    "Node.js 20 or newer, using the @ghost1411/keynest package from npm.",
+  ],
+];
 
 const problems = [
   [
@@ -83,14 +151,14 @@ const lock = [
 export default function LandingPage() {
   return (
     <div className="site">
+      <JsonLd data={structuredData} />
       <SiteNav />
       <main>
         <section className="hero">
           <Spotlight />
           <FloatingBoxes />
           <h1 aria-label="Stop passing .env files around.">
-            Stop passing
-            <br />
+            Stop passing <br />
             <Scramble text=".env files around." />
           </h1>
           <p>
@@ -159,12 +227,24 @@ export default function LandingPage() {
           <div>
             <h2 className="reveal">One call, then plain process.env</h2>
             <p className="muted">
-              The SDK isn&apos;t on npm yet.{" "}
-              <Link href="/docs">Install it</Link> from a packed tarball.
+              Install <code>@ghost1411/keynest</code> from npm. The{" "}
+              <Link href="/docs">SDK documentation</Link> walks through setup.
             </p>
           </div>
           <div className="reveal">
             <CodeBlock title="app.js" code={exampleCode} />
+          </div>
+        </section>
+
+        <section id="faq" className="band">
+          <h2 className="reveal">Common questions</h2>
+          <div className="problems faq reveal">
+            {questions.map(([question, answer]) => (
+              <article key={question}>
+                <h3>{question}</h3>
+                <p>{answer}</p>
+              </article>
+            ))}
           </div>
         </section>
 

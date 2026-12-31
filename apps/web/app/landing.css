@@ -87,6 +87,9 @@
 .scramble span:first-child {
   visibility: hidden;
 }
+.scramble span:first-child::before {
+  content: attr(data-text);
+}
 .hero > .spotlight {
   --x: 50%;
   --y: 30%;
@@ -405,6 +408,26 @@
 }
 .band::after {
   right: calc(var(--gutter) - 6px);
+}
+
+.problems.faq {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.faq article {
+  background: var(--bg);
+  padding: 28px;
+}
+.faq h3 {
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+}
+.faq p {
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .problems.faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Boxed grids: one border between neighbours */

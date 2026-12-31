@@ -1,8 +1,16 @@
+import { JsonLd } from "../../components/seo/JsonLd";
+import { pageMetadata, siteUrl } from "../../lib/site";
 import { CodeBlock } from "../../components/ui/CodeBlock";
 import { StartButton } from "../../components/landing/StartButton";
 import { exampleCode } from "../../lib/snippets";
 import { DocsNav } from "./DocsNav";
 import { InstallCommand } from "./InstallCommand";
+
+const title = "Keynest SDK documentation: load secrets in Node.js";
+const description =
+  "Install @ghost1411/keynest, create a machine identity and load encrypted secrets into process.env with one loadEnv call.";
+
+export const metadata = pageMetadata(title, description, "/docs");
 
 const envFile = `KEYNEST_CLIENT_ID=your_client_id
 KEYNEST_CLIENT_SECRET=your_client_secret
@@ -49,6 +57,15 @@ const practices = [
 export default function DocsPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "TechArticle",
+          headline: title,
+          description,
+          url: `${siteUrl}/docs`,
+        }}
+      />
       <header className="docs-hero">
         <h1>SDK documentation</h1>
         <p>
