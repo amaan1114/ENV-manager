@@ -1,9 +1,11 @@
 import type { NextFunction, Request, Response } from "express";
+import { parsePublicKey } from "../../utils/encryption.js";
 import { HttpError } from "../../utils/httpError.js";
 import { httpResponse } from "../../utils/httpResponse.js";
 import {
   createEnvironment,
   findEnvironment,
+  findPublicKey,
   listEnvironments,
   removeEnvironment,
   renameEnvironment,
@@ -31,8 +33,21 @@ export async function createEnvironmentController(
       throw new HttpError(req, res, 400, "projectId is required");
     }
 
+    const publicKey =
+      typeof req.body.publicKey === "string"
+        ? parsePublicKey(req.body.publicKey)
+        : undefined;
+    if (!publicKey) {
+      throw new HttpError(req, res, 400, "An RSA-4096 publicKey is required");
+    }
+
     const userId = res.locals.user.id;
-    const environment = await createEnvironment(userId, projectId, name);
+    const environment = await createEnvironment(
+      userId,
+      projectId,
+      name,
+      publicKey,
+    );
     if (!environment) throw new HttpError(req, res, 404, "Project not found");
     httpResponse(req, res, 201, "Environment created", environment);
   } catch (error) {
@@ -65,6 +80,23 @@ export async function getEnvironmentController(
       throw new HttpError(req, res, 404, "Environment not found");
     }
     httpResponse(req, res, 200, "OK", environment);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function getPublicKeyController(
+  req: EnvironmentRequest,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    const userId = res.locals.user.id;
+    const publicKey = await findPublicKey(userId, req.params.id);
+    if (!publicKey) {
+      throw new HttpError(req, res, 404, "Environment not found");
+    }
+    httpResponse(req, res, 200, "OK", { publicKey });
   } catch (error) {
     next(error);
   }

@@ -1,43 +1,32 @@
-import {
-  constants,
-  createCipheriv,
-  generateKeyPair,
-  publicEncrypt,
-  randomBytes,
-} from "node:crypto";
-import { promisify } from "node:util";
+import { createPublicKey } from "node:crypto";
 
-const generateKeyPairAsync = promisify(generateKeyPair);
+// Secrets are encrypted and decrypted by clients. The server only checks that
+// what it is given has the right shape.
 
-export function createKeyPair() {
-  return generateKeyPairAsync("rsa", {
-    modulusLength: 4096,
-    publicKeyEncoding: { type: "spki", format: "pem" },
-    privateKeyEncoding: { type: "pkcs8", format: "pem" },
-  });
+// Returns the key as clean PEM text, or undefined if it isn't an RSA-4096
+// public key.
+export function parsePublicKey(pem: string) {
+  // createPublicKey also accepts a private key, which we must never take.
+  if (!pem.startsWith("-----BEGIN PUBLIC KEY-----")) return undefined;
+
+  try {
+    const key = createPublicKey(pem);
+    if (key.asymmetricKeyType !== "rsa") return undefined;
+    if (key.asymmetricKeyDetails?.modulusLength !== 4096) return undefined;
+    return key.export({ type: "spki", format: "pem" }).toString();
+  } catch {
+    return undefined;
+  }
 }
 
-// RSA can only encrypt short text. So we encrypt the value with a one-time AES
-// key, then encrypt that AES key with the public key.
-// Result: "encryptedAesKey.iv.authTag.encryptedValue", each part in base64.
-export function encryptValue(publicKey: string, value: string) {
-  const aesKey = randomBytes(32);
-  const iv = randomBytes(12);
-  const cipher = createCipheriv("aes-256-gcm", aesKey, iv);
-  const encrypted = Buffer.concat([
-    cipher.update(value, "utf8"),
-    cipher.final(),
-  ]);
-  const encryptedAesKey = publicEncrypt(
-    {
-      key: publicKey,
-      padding: constants.RSA_PKCS1_OAEP_PADDING,
-      oaepHash: "sha256",
-    },
-    aesKey,
-  );
+// "encryptedAesKey.iv.authTag.encryptedValue", each part in base64.
+export function isEncryptedValue(text: string) {
+  const parts = text.split(".");
+  if (parts.length !== 4) return false;
+  if (!parts.every((part) => /^[A-Za-z0-9+/]+={0,2}$/.test(part))) return false;
 
-  return [encryptedAesKey, iv, cipher.getAuthTag(), encrypted]
-    .map((part) => part.toString("base64"))
-    .join(".");
+  const [aesKey, iv, authTag] = parts.map(
+    (part) => Buffer.from(part, "base64").length,
+  );
+  return aesKey === 512 && iv === 12 && authTag === 16;
 }

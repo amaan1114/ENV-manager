@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getPublicKey } from "../../api/environment.service";
 import { createSecret, updateSecret } from "../../api/secret.service";
 import { plural } from "../../lib/format";
 import { parseEnv } from "../../lib/parseEnv";
@@ -55,10 +56,11 @@ export function AddSecretsDialog({ environmentId, onClose }: Props) {
 
   async function save() {
     try {
+      const publicKey = await getPublicKey(environmentId);
       for (const row of filled) {
         const secret = existing(row.key);
-        if (secret) await updateSecret(secret.id, row.value);
-        else await createSecret(environmentId, row.key, row.value);
+        if (secret) await updateSecret(secret.id, publicKey, row.value);
+        else await createSecret(environmentId, publicKey, row.key, row.value);
         // Saved rows leave the form, so a retry sends only the rest.
         setRows((current) => current.filter((r) => r.id !== row.id));
       }

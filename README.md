@@ -16,9 +16,10 @@ files around.
 
 ## How it works
 
-1. When you create an environment, Keynest generates an RSA-4096 key pair. It
-   keeps the public key and shows you the private key **once**.
-2. Each value is encrypted with its own AES-256-GCM key, which is then
+1. When you create an environment, your browser generates an RSA-4096 key pair.
+   Only the public key is sent to Keynest, and you are shown the private key
+   **once**.
+2. Your browser encrypts each value with its own AES-256-GCM key, which is then
    encrypted with the environment's public key.
 3. You create a machine identity for the environment and get a client ID and a
    client secret. The secret is also shown only once.
@@ -26,9 +27,9 @@ files around.
    downloads the encrypted values and decrypts them on your machine with the
    private key.
 
-Keynest is not end-to-end encrypted: the API receives each value in plain text
-when you save it, and encrypts it before storing it. If you lose a private key,
-the values of that environment can't be decrypted.
+Values are end-to-end encrypted: the API never receives a value in plain text or
+a private key. If you lose a private key, the values of that environment can't
+be decrypted.
 
 ## Project layout
 

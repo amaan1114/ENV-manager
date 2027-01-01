@@ -4,6 +4,7 @@ import {
   createEnvironmentController,
   deleteEnvironmentController,
   getEnvironmentController,
+  getPublicKeyController,
   listEnvironmentsController,
   updateEnvironmentController,
 } from "./environment.controller.js";
@@ -16,5 +17,6 @@ environmentRouter.use(requireAuth);
 environmentRouter.post("/", createEnvironmentController);
 environmentRouter.get("/", listEnvironmentsController);
 environmentRouter.get("/:id", getEnvironmentController);
+environmentRouter.get("/:id/public-key", getPublicKeyController);
 environmentRouter.patch("/:id", updateEnvironmentController);
 environmentRouter.delete("/:id", deleteEnvironmentController);

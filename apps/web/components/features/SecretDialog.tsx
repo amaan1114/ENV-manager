@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getPublicKey } from "../../api/environment.service";
 import { updateSecret } from "../../api/secret.service";
 import type { Secret } from "../../api/types";
 import { useAction } from "../../lib/useAction";
@@ -20,7 +21,8 @@ export function SecretDialog({ secret, onClose }: Props) {
   const { pending, error, run } = useAction();
 
   async function save() {
-    await updateSecret(secret.id, value);
+    const publicKey = await getPublicKey(secret.environmentId);
+    await updateSecret(secret.id, publicKey, value);
     await reload();
     onClose();
   }

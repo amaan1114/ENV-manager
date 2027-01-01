@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
+import { isEncryptedValue } from "../../utils/encryption.js";
 import { HttpError } from "../../utils/httpError.js";
 import { httpResponse } from "../../utils/httpResponse.js";
 import {
@@ -19,6 +20,14 @@ function readField(req: Request, res: Response, field: string) {
     throw new HttpError(req, res, 400, `${field} is required`);
   }
   return text;
+}
+
+function readEncryptedValue(req: Request, res: Response) {
+  const value = readField(req, res, "encryptedValue");
+  if (!isEncryptedValue(value)) {
+    throw new HttpError(req, res, 400, "encryptedValue is not valid");
+  }
+  return value;
 }
 
 export async function machineSecretsController(
@@ -44,7 +53,7 @@ export async function createSecretController(
       res.locals.user.id,
       readField(req, res, "environmentId"),
       readField(req, res, "key"),
-      readField(req, res, "value"),
+      readEncryptedValue(req, res),
     );
     if (!secret) throw new HttpError(req, res, 404, "Environment not found");
     httpResponse(req, res, 201, "Secret created", secret);
@@ -86,7 +95,7 @@ export async function updateSecretController(
   next: NextFunction,
 ) {
   try {
-    const value = readField(req, res, "value");
+    const value = readEncryptedValue(req, res);
     const userId = res.locals.user.id;
     const secret = await changeSecret(userId, req.params.id, value);
     if (!secret) throw new HttpError(req, res, 404, "Secret not found");

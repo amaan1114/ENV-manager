@@ -59,6 +59,10 @@ const questions = [
     "Keynest is a secrets manager for developers. You store environment variables for each project and environment, and your app loads them when it starts, using the Node.js SDK or the HTTP API.",
   ],
   [
+    "Is Keynest end-to-end encrypted?",
+    "Yes. Your browser encrypts each value with the environment's public key before sending it, and your app decrypts it with the private key. Keynest never receives the value in plain text or the private key. Key names are not encrypted.",
+  ],
+  [
     "Can I import an existing .env file?",
     "Yes. Paste the contents of a .env file into the Add secrets form, or import the file, and every line becomes a secret.",
   ],
@@ -107,7 +111,7 @@ const steps = [
   ],
   [
     "Add your secrets",
-    "The server encrypts each value with the environment's public key before storing it.",
+    "Your browser encrypts each value with the environment's public key before sending it.",
     <div key="secrets" className="art travel">
       <code>value</code>
       <span className="wire">
@@ -225,9 +229,9 @@ export default function LandingPage() {
             ))}
           </ol>
           <p className="fine">
-            This is not end-to-end encryption: the server receives the plain
-            value when you save it, then encrypts it. Lose a private key and its
-            secrets cannot be recovered.
+            Values are encrypted in your browser, so the server never receives
+            them in plain text. Lose a private key and its secrets cannot be
+            recovered.
           </p>
         </section>
 

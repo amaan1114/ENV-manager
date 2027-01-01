@@ -1,13 +1,4 @@
-import {
-  and,
-  db,
-  desc,
-  environments,
-  eq,
-  projects,
-  publicKeys,
-  secrets,
-} from "@repo/db";
+import { and, db, desc, environments, eq, projects, secrets } from "@repo/db";
 
 // The encrypted value is left out, so it's only returned where we ask for it.
 const columns = {
@@ -16,19 +7,6 @@ const columns = {
   key: secrets.key,
   createdAt: secrets.createdAt,
 };
-
-// Finds the public key only if the environment belongs to this user.
-export async function selectPublicKey(userId: string, environmentId: string) {
-  const [row] = await db
-    .select({ publicKey: publicKeys.publicKey })
-    .from(publicKeys)
-    .innerJoin(environments, eq(publicKeys.environmentId, environments.id))
-    .innerJoin(projects, eq(environments.projectId, projects.id))
-    .where(
-      and(eq(environments.id, environmentId), eq(projects.userId, userId)),
-    );
-  return row?.publicKey;
-}
 
 export async function insertSecret(values: typeof secrets.$inferInsert) {
   const [secret] = await db.insert(secrets).values(values).returning(columns);

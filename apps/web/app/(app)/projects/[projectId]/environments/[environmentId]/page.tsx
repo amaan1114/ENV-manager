@@ -55,7 +55,7 @@ export default function SecretsPage() {
     <>
       <PageHeader
         title={`${environment.name} secrets`}
-        description="Values are encrypted on save. Only your private key can read them."
+        description="Values are encrypted in your browser. Only your private key can read them."
       >
         <button className="button primary" onClick={() => setAdding(true)}>
           Add secrets

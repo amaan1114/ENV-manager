@@ -16,7 +16,7 @@ Keynest stores application secrets per project and environment, and a Node.js SD
 
 ## Positioning
 
-Each environment has its own RSA key pair. Values are encrypted on save with the public key; the private key is shown once, is not stored by Keynest, and decryption happens inside the developer's application.
+Each environment has its own RSA key pair. Values are encrypted in the browser with the public key; the private key is shown once, is not stored by Keynest, and decryption happens inside the developer's application.
 
 ## Operating Context
 
@@ -25,7 +25,7 @@ Sign-in and registration both go through Kael (OpenID Connect). Flow: create a p
 ## Capabilities and Constraints
 
 - Projects, environments, secrets (add, replace, delete), machine identities (create, revoke).
-- Secret values are never returned in plain text. The server does receive plain values when they are saved, so this is not end-to-end or zero-knowledge encryption.
+- Secret values are never returned in plain text. The key pair is generated and values are encrypted in the browser, so the server never receives plain values or private keys. Key names are stored in plain text.
 - Encryption: RSA-4096 OAEP wraps a per-value AES-256-GCM key.
 - Machine tokens last 15 minutes. User sessions last one hour.
 - No team accounts or sharing between people. No audit log. No pricing or billing.

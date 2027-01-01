@@ -1,24 +1,23 @@
-import { encryptValue } from "../../utils/encryption.js";
 import {
   deleteSecretRow,
   insertSecret,
   selectEnvironmentSecrets,
-  selectPublicKey,
   selectSecret,
   selectSecrets,
   updateSecretValue,
 } from "./secrets.repo.js";
+import { selectPublicKey } from "../environment/environment.repo.js";
 
 export async function createSecret(
   userId: string,
   environmentId: string,
   key: string,
-  value: string,
+  encryptedValue: string,
 ) {
+  // Finding the key also checks that the environment belongs to this user.
   const publicKey = await selectPublicKey(userId, environmentId);
   if (!publicKey) return undefined;
 
-  const encryptedValue = encryptValue(publicKey, value);
   return insertSecret({ environmentId, key, encryptedValue });
 }
 
@@ -31,14 +30,13 @@ export function findSecret(userId: string, id: string) {
 }
 
 // The old value is simply overwritten.
-export async function changeSecret(userId: string, id: string, value: string) {
+export async function changeSecret(
+  userId: string,
+  id: string,
+  encryptedValue: string,
+) {
   const secret = await selectSecret(userId, id);
-  if (!secret) return undefined;
-
-  const publicKey = await selectPublicKey(userId, secret.environmentId);
-  if (!publicKey) return undefined;
-
-  return updateSecretValue(secret.id, encryptValue(publicKey, value));
+  return secret ? updateSecretValue(secret.id, encryptedValue) : undefined;
 }
 
 export async function removeSecret(userId: string, id: string) {

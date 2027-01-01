@@ -33,6 +33,19 @@ export function insertEnvironment(
   });
 }
 
+// Finds the public key only if the environment belongs to this user.
+export async function selectPublicKey(userId: string, environmentId: string) {
+  const [row] = await db
+    .select({ publicKey: publicKeys.publicKey })
+    .from(publicKeys)
+    .innerJoin(environments, eq(publicKeys.environmentId, environments.id))
+    .innerJoin(projects, eq(environments.projectId, projects.id))
+    .where(
+      and(eq(environments.id, environmentId), eq(projects.userId, userId)),
+    );
+  return row?.publicKey;
+}
+
 // Joining projects lets us return only this user's environments.
 export function selectEnvironments(userId: string) {
   return db
